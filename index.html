@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Amazing Ideas</title>
+<style>
+  :root{
+    --bg1:#070a14; --bg2:#0b1020;
+    --card:rgba(255,255,255,.06);
+    --stroke:rgba(255,255,255,.12);
+    --text:#eaf0ff; --muted:rgba(234,240,255,.72);
+    --accent:#7b61ff; --accent2:#4dd2ff;
+    --good:#35d07f; --bad:#ff6b6b;
+    --shadow:0 18px 60px rgba(0,0,0,.45);
+    --r:18px;
+  }
+  body[data-theme="light"]{
+    --bg1:#f4f6ff; --bg2:#e9ecff;
+    --card:rgba(255,255,255,.92);
+    --stroke:rgba(10,20,40,.14);
+    --text:#0b1020; --muted:rgba(11,16,32,.66);
+    --shadow:0 18px 60px rgba(15,25,60,.18);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+    color:var(--text);
+    background:
+      radial-gradient(1000px 600px at 20% 10%, rgba(123,97,255,.25), transparent 60%),
+      radial-gradient(900px 500px at 80% 15%, rgba(77,210,255,.22), transparent 60%),
+      linear-gradient(180deg, var(--bg1), var(--bg2));
+    min-height:100vh;
+  }
+  a{color:inherit;text-decoration:none}
+  .container{width:min(1100px, 92vw); margin:0 auto}
+
+  /* Topbar */
+  .topbar{
+    position:sticky; top:0; z-index:20;
+    backdrop-filter: blur(12px);
+    background: linear-gradient(180deg, rgba(0,0,0,.28), rgba(0,0,0,0));
+    border-bottom: 1px solid rgba(255,255,255,.06);
+  }
+  body[data-theme="light"] .topbar{
+    background: linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,0));
+    border-bottom: 1px solid rgba(10,20,40,.08);
+  }
+  .topbar-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 0; gap:12px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; font-weight:900; cursor:pointer}
+  .logo{
+    width:34px;height:34px;border-radius:12px;
+    background: radial-gradient(circle at 30% 30%, var(--accent2), var(--accent));
+    box-shadow: 0 12px 30px rgba(123,97,255,.35);
+  }
+  .nav{display:flex; align-items:center; gap:10px; color:var(--muted); font-size:14px}
+  .nav a{padding:8px 10px;border-radius:12px}
+  .nav a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+  body[data-theme="light"] .nav a:hover{background:rgba(10,20,40,.06)}
+  .actions{display:flex; align-items:center; gap:10px}
+
+  .btn{
+    border:1px solid var(--stroke);
+    background:rgba(255,255,255,.06);
+    color:var(--text);
+    padding:10px 12px;
+    border-radius:14px;
+    cursor:pointer;
+    font-weight:800;
+    transition: transform .08s ease;
+  }
+  body[data-theme="light"] .btn{background:rgba(255,255,255,.8)}
+  .btn:hover{transform: translateY(-1px)}
+  .btn.primary{
+    border:none;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    color:white;
+  }
+  .btn.small{padding:8px 10px; border-radius:12px; font-size:13px}
+  .pill{
+    display:inline-flex; gap:8px; align-items:center;
+    border:1px solid var(--stroke);
+    background:rgba(255,255,255,.06);
+    padding:8px 10px;
+    border-radius:999px;
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  /* Cards + layout */
+  .card{
+    border:1px solid var(--stroke);
+    background: var(--card);
+    border-radius: var(--r);
+    box-shadow: var(--shadow);
+  }
+  .hero{padding:54px 0 18px}
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap:18px;
+    align-items:stretch;
+  }
+  @media (max-width: 900px){ .hero-grid{grid-template-columns:1fr} }
+  .hero-main{padding:26px}
+  .hero h1{margin:10px 0 10px; font-size:38px; line-height:1.08; letter-spacing:-.8px}
+  .hero p{margin:0 0 18px; color:var(--muted); font-size:15.5px; line-height:1.55}
+  .hero-cta{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top: 14px}
+  .stats{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap:10px;
+    margin-top:16px;
+  }
+  @media (max-width: 520px){ .stats{grid-template-columns:1fr} }
+  .stat{
+    padding:12px 14px;
+    border-radius:16px;
+    border:1px solid var(--stroke);
+    background: rgba(255,255,255,.04);
+  }
+  body[data-theme="light"] .stat{background: rgba(255,255,255,.7)}
+  .stat b{display:block; font-size:16px}
+  .stat span{color:var(--muted); font-size:12.5px}
+
+  .hero-side{padding:22px}
+  .feature{
+    display:flex; gap:12px; align-items:flex-start;
+    padding:12px;
+    border-radius:16px;
+    border:1px solid var(--stroke);
+    background: rgba(255,255,255,.04);
+    margin-bottom:10px;
+  }
+  body[data-theme="light"] .feature{background: rgba(255,255,255,.7)}
+  .dot{
+    width:10px;height:10px;border-radius:999px;margin-top:4px;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    box-shadow: 0 10px 20px rgba(77,210,255,.25);
+  }
+  .feature h3{margin:0 0 4px; font-size:14px}
+  .feature p{margin:0; color:var(--muted); font-size:13px; line-height:1.45}
+
+  .section{padding:18px 0 44px}
+  .section h2{margin:0 0 12px; font-size:20px; letter-spacing:-.2px}
+  .grid3{display:grid; grid-template-columns: repeat(3, 1fr); gap:12px}
+  @media (max-width: 900px){ .grid3{grid-template-columns:1fr} }
+  .mini{padding:18px}
+  .mini h3{margin:0 0 6px; font-size:15px}
+  .mini p{margin:0; color:var(--muted); font-size:13.5px; line-height:1.5}
+
+  /* App */
+  #app{display:none}
+  .app-wrap{padding:20px 0 44px}
+  .app-header{
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    gap:12px;
+    padding:16px 18px;
+  }
+  .app-header .left{display:flex; flex-direction:column; gap:4px}
+  .app-header .left b{font-size:16px}
+  .app-header .left span{color:var(--muted); font-size:13px}
+
+  .app-controls{
+    display:grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap:12px;
+    margin-top:12px;
+  }
+  @media (max-width: 900px){ .app-controls{grid-template-columns:1fr} }
+  .panel{padding:18px}
+  .field{display:flex; flex-direction:column; gap:6px; margin-bottom:12px}
+  label{font-size:12.5px; color:var(--muted)}
+  input[type="text"], input[type="email"], input[type="password"], textarea, select{
+    width:100%;
+    padding:12px 12px;
+    border-radius:14px;
+    border:1px solid var(--stroke);
+    background: rgba(255,255,255,.06);
+    color:var(--text);
+    outline:none;
+  }
+  textarea{min-height:76px; resize:vertical}
+  body[data-theme="light"] input, body[data-theme="light"] textarea, body[data-theme="light"] select{
+    background: rgba(255,255,255,.85);
+  }
+  .row{display:flex; gap:10px; flex-wrap:wrap}
+  .row > *{flex:1}
+  .hint{font-size:12.5px; color:var(--muted); line-height:1.45}
+  .idea-box{
+    margin-top:14px;
+    padding:16px;
+    border-radius:18px;
+    border:1px solid var(--stroke);
+    background: rgba(255,255,255,.04);
+  }
+  body[data-theme="light"] .idea-box{background: rgba(255,255,255,.75)}
+  .idea-title{margin:0 0 8px; font-size:13px; color:var(--muted)}
+  .idea-text{margin:0; font-size:18px; line-height:1.35; white-space:pre-wrap}
+
+  .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+  .chip{
+    border:1px solid var(--stroke);
+    background: rgba(255,255,255,.06);
+    color:var(--text);
+    padding:8px 10px;
+    border-radius:999px;
+    font-size:12.5px;
+    cursor:pointer;
+  }
+  body[data-theme="light"] .chip{background: rgba(255,255,255,.85)}
+  .status{margin-top:10px; font-size:13px}
+  .ok{color:#86efac}
+  .err{color:#ffb4b4}
+
+  .saved{margin-top:12px; display:flex; flex-direction:column; gap:8px}
+  .saved-item{
+    border:1px solid var(--stroke);
+    border-radius:16px;
+    padding:12px 12px;
+    background: rgba(255,255,255,.04);
+    display:flex; gap:10px; justify-content:space-between; align-items:flex-start;
+  }
+  body[data-theme="light"] .saved-item{background: rgba(255,255,255,.75)}
+  .saved-item p{margin:0; color:var(--text); font-size:14px; line-height:1.4; white-space:pre-wrap}
+  .saved-item small{display:block; color:var(--muted); margin-top:6px}
+  .icon-btn{
+    border:1px solid var(--stroke);
+    background: rgba(255,255,255,.06);
+    color:var(--text);
+    padding:8px 10px;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:900;
+    line-height:1;
+    flex:0 0 auto;
+  }
+  body[data-theme="light"] .icon-btn{background: rgba(255,255,255,.85)}
+  .kbd{
+    font-size:12px;
+    color:var(--muted);
+    border:1px solid var(--stroke);
+    background: rgba(255,255,255,.06);
+    padding:2px 8px;
+    border-radius:10px;
+  }
+
+  /* Modal */
+  .modal-overlay{
+    position:fixed; inset:0;
+    background: rgba(0,0,0,.55);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:50;
+    padding: 18px;
+  }
+  .modal{
+    width:min(460px, 96vw);
+    border:1px solid var(--stroke);
+    background: var(--card);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    overflow:hidden;
+  }
+  .modal-head{
+    padding:16px 18px;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  body[data-theme="light"] .modal-head{border-bottom:1px solid rgba(10,20,40,.08)}
+  .modal-head b{font-size:15px}
+  .modal-body{padding:16px 18px}
+  .modal-foot{padding:16px 18px; border-top:1px solid rgba(255,255,255,.06)}
+  body[data-theme="light"] .modal-foot{border-top:1px solid rgba(10,20,40,.08)}
+  .tiny{font-size:12px; color:var(--muted); margin-top:8px; line-height:1.45}
+  .split{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  @media (max-width:520px){ .split{grid-template-columns:1fr} }
+</style>
+</head>
+
+<body data-theme="dark">
+
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-inner">
+      <div class="brand" id="goTop">
+        <div class=""></div>
+        <div>
+          <div style="font-size:14px; line-height:1">Amazing Ideas</div>
+          <div style="font-size:12px; color:var(--muted); font-weight:800">Ideas for anything</div>
+        </div>
+      </div>
+
+      <div class="nav">
+        <a href="#features" id="navFeatures">Features</a>
+        <a href="#how" id="navHow">How it works</a>
+        <a href="#" id="navGetIdeas">Get ideas</a>
+      </div>
+
+      <div class="actions">
+        <button class="btn small" id="btnTheme">Theme</button>
+        <button class="btn primary small" id="btnOpenLogin">Sign in</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Landing -->
+<div id="landing">
+  <div class="hero">
+    <div class="container hero-grid">
+      <div class="card hero-main">
+        <div class="pill">⚡ Fast • ✨ Creative • 🔒 Private</div>
+        <h1>Get amazing ideas for anything—instantly.</h1>
+        <p>
+          Type a topic, pick a category, and get strong ideas you can actually build.
+          Sign in to unlock saving ideas and your personal idea history.
+        </p>
+
+        <div class="hero-cta">
+          <button class="btn primary" id="btnHeroStart">Sign in & start</button>
+          <button class="btn" id="btnScrollFeatures">See features</button>
+          <span class="kbd">Tip: Try <b>Ctrl + Enter</b> to generate</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><b>Categories</b><span>Apps, Games, Business, School…</span></div>
+          <div class="stat"><b>Save ideas</b><span>Local library + export JSON</span></div>
+        </div>
+      </div>
+
+        </div>
+        <div class="feature" style="margin-bottom:0">
+          <div class="dot"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="how">
+    <div class="container">
+      <h2>How it works</h2>
+      <div class="grid3">
+        <div class="card mini">
+          <h3>1) Sign in</h3>
+          <p>Enter your email and password (password is not sent). You stay on the same page.</p>
+        </div>
+        <div class="card mini">
+          <h3>2)</h3>
+          <p></p>
+        </div>
+        <div class="card mini">
+          <h3>3) Generate & save</h3>
+          <p>Generate ideas, refine them with chips, save favorites, and export anytime.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- App -->
+<div id="app" class="app-wrap">
+  <div class="container">
+    <div class="card app-header">
+      <div class="left">
+        <b id="welcomeTitle">Welcome</b>
+        <span>Generate ideas, refine them, and build your personal idea library.</span>
+      </div>
+      <div class="row" style="max-width:520px">
+        <button class="btn" id="btnCopy">Copy idea</button>
+        <button class="btn" id="btnLogout">Log out</button>
+      </div>
+    </div>
+
+    <div class="app-controls">
+      <div class="card panel">
+        <div class="field">
+          <label>Your topic</label>
+          <textarea id="topic" placeholder="Example: a funny robot platformer for kids, with missions and rewards..."></textarea>
+          <div class="hint">Tip: include audience + goal + constraints (2D, cheap, 1 week prototype).</div>
+        </div>
+
+        <div class="split">
+          <div class="field">
+            <label>Category</label>
+            <select id="category">
+              <option value="Any">Any</option>
+              <option value="Games">Games</option>
+              <option value="Apps">Apps</option>
+              <option value="Business">Business</option>
+              <option value="Content">Content</option>
+              <option value="School">School</option>
+              <option value="Life">Life</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Style</label>
+            <select id="style">
+              <option value="Simple">Simple</option>
+              <option value="Funny">Funny</option>
+              <option value="Creative">Creative</option>
+              <option value="Serious">Serious</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="split">
+          <div class="field">
+            <label>Audience</label>
+            <select id="audience">
+              <option value="General">General</option>
+              <option value="Kids">Kids</option>
+              <option value="Students">Students</option>
+              <option value="Teachers">Teachers</option>
+              <option value="Parents">Parents</option>
+              <option value="Developers">Developers</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Complexity</label>
+            <select id="complexity">
+              <option value="Beginner">Beginner</option>
+              <option value="Medium">Medium</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <button class="btn primary" id="btnGenerate">Generate idea</button>
+          <button class="btn" id="btnSave">Save</button>
+          <button class="btn" id="btnRandomTopic">Random topic</button>
+        </div>
+
+        <div class="idea-box">
+          <div class="idea-title">Generated idea</div>
+          <p class="idea-text" id="ideaText">Write a topic and press “Generate idea”.</p>
+        </div>
+
+        <div class="chips">
+          <button class="chip" data-chip="Make it cheaper">Make it cheaper</button>
+          <button class="chip" data-chip="Make it more fun">Make it more fun</button>
+          <button class="chip" data-chip="Make it 2D">Make it 2D</button>
+          <button class="chip" data-chip="Add missions">Add missions</button>
+          <button class="chip" data-chip="Add a twist">Add a twist</button>
+          <button class="chip" data-chip="Add monetization">Add monetization</button>
+        </div>
+
+        <div class="status" id="appStatus"></div>
+      </div>
+
+      <div class="card panel">
+        <div class="field">
+          <label>Search saved ideas</label>
+          <input id="search" type="text" placeholder="Search..." />
+        </div>
+
+        <div class="field">
+          <label>Filter category</label>
+          <select id="filter">
+            <option value="All">All</option>
+            <option value="Games">Games</option>
+            <option value="Apps">Apps</option>
+            <option value="Business">Business</option>
+            <option value="Content">Content</option>
+            <option value="School">School</option>
+            <option value="Life">Life</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <button class="btn" id="btnExport">Export</button>
+          <button class="btn" id="btnClear">Clear all</button>
+        </div>
+
+        <div class="saved" id="savedList"></div>
+        <div class="hint" style="margin-top:10px">
+          Saved ideas are stored locally in your browser (localStorage).
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal-overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <b>Sign in</b>
+      <button class="btn small" id="btnClose">×</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="field">
+        <label>Email</label>
+        <input id="loginEmail" type="email" placeholder="name@example.com" autocomplete="email">
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <input id="loginPass" type="password" placeholder="Password (not sent)" autocomplete="current-password">
+        <div class="tiny">
+        </div>
+      </div>
+
+      <div class="status" id="loginStatus"></div>
+    </div>
+
+    <div class="modal-foot">
+      <button class="btn primary" id="btnSignIn">Sign in</button>
+      <div class="tiny">
+        <b id="ownerEmailText"></b>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ===========================
+   CHANGE ONLY THIS LINE:
+   Paste your Google Apps Script Web App URL (must end with /exec)
+   =========================== */
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbw0YZKQPeFlULbU2g86jw2APy4sqyX6-557mf-ViVf5KVQS6esbtVwH3QsLCzpnHxjETw/exec";
+
+/* Owner email (shown only in UI + used in payload) */
+const OWNER_EMAIL = "omarmansourali16@gmail.com";
+
+/* Local storage key for saved ideas */
+const LS_KEY = "amazingIdeas_saved_v3";
+
+let currentUserEmail = "";
+let currentIdea = "";
+
+/* A richer idea bank */
+const IDEAS = {
+  Any: [
+    "Create a mission-based learning website where every lesson is a quest with XP and badges.",
+    "Build a daily habit tracker that turns routines into streak challenges with rewards.",
+    "Make an idea remix board where users vote, combine, and improve ideas.",
+    "Create a ‘one week prototype’ challenge tool that guides you from idea → plan → MVP."
+  ],
+  Games: [
+    "A funny robot platformer where you collect ‘glitch parts’ to unlock new movement abilities.",
+    "A 2D puzzle game where gravity flips, but you have limited energy per level.",
+    "An endless runner where obstacles are ‘coding bugs’ you dodge and ‘patches’ you collect.",
+    "A stealth game where a tiny robot hides from big robots and assembles a friend from parts."
+  ],
+  Apps: [
+    "A study planner that converts tasks into quests and shows XP bars for progress.",
+    "A simple finance tracker for students with goals, weekly summaries, and alerts.",
+    "A language learning app with daily mini-missions and a streak-based reward system.",
+    "A note app that auto-suggests next actions and organizes notes into projects."
+  ],
+  Business: [
+    "A micro-service for schools: weekly student progress reports + parent-friendly summaries.",
+    "A printable activity kit subscription for parents with SEL games and family challenges.",
+    "A ‘camp in a box’ product: ready-to-run sessions, materials, and trainer guides.",
+    "A local tutoring marketplace with trust badges, reviews, and scheduling."
+  ],
+  Content: [
+    "A short video series: ‘One tip, one story, one action’ for daily self-improvement.",
+    "A kids storytelling channel with interactive ‘choose the ending’ episodes.",
+    "A podcast segment where you turn real problems into 3 practical steps.",
+    "A weekly newsletter that turns trending topics into simple actionable guides."
+  ],
+  School: [
+    "A classroom points system that rewards kindness, focus, and teamwork with badges.",
+    "A weekly project-based learning board: topic, roles, rubric, reflection questions.",
+    "A ‘no screens day’ challenge kit with printable missions and parent notes.",
+    "A student portfolio tracker that stores achievements, reflections, and goals."
+  ],
+  Life: [
+    "A ‘decision helper’ that suggests options and asks 5 smart questions before you decide.",
+    "A stress-reduction routine builder with reminders and short breathing prompts.",
+    "A family goal board that tracks habits and celebrates wins each week.",
+    "A personal growth dashboard with weekly review prompts and next-step planning."
+  ]
+};
+
+const RANDOM_TOPICS = [
+  "a fun robot game for kids",
+  "a school project about space",
+  "a small business idea in Turkey",
+  "an app to help students focus",
+  "a funny 2D platformer with missions",
+  "a content series about self-improvement"
+];
+
+/* Helpers */
+const $ = (id)=>document.getElementById(id);
+const pick = (arr)=>arr[Math.floor(Math.random()*arr.length)];
+
+function setTheme(next){
+  document.body.setAttribute("data-theme", next);
+  localStorage.setItem("amazingIdeas_theme", next);
+}
+function toggleTheme(){
+  const cur = document.body.getAttribute("data-theme") || "dark";
+  setTheme(cur === "dark" ? "light" : "dark");
+}
+(function initTheme(){
+  const saved = localStorage.getItem("amazingIdeas_theme");
+  if(saved) document.body.setAttribute("data-theme", saved);
+})();
+
+function scrollToSection(id){
+  const el = document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:"smooth"});
+}
+function openLogin(){
+  $("overlay").style.display = "flex";
+  $("loginStatus").textContent = "";
+  $("loginStatus").className = "status";
+  setTimeout(()=>$("loginEmail").focus(), 50);
+}
+function closeLogin(){
+  $("overlay").style.display = "none";
+}
+function setLoginStatus(text, ok){
+  const el = $("loginStatus");
+  el.textContent = text;
+  el.className = "status " + (ok ? "ok" : "err");
+}
+function setAppStatus(text, ok){
+  const el = $("appStatus");
+  el.textContent = text;
+  el.className = "status " + (ok ? "ok" : "err");
+  if(text) setTimeout(()=>{ el.textContent=""; el.className="status"; }, 2500);
+}
+
+function escapeHtml(str){
+  return String(str).replace(/[&<>"']/g, (m)=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  }[m]));
+}
+
+/* Local saved ideas */
+function loadSaved(){
+  try{ return JSON.parse(localStorage.getItem(LS_KEY) || "[]"); }
+  catch{ return []; }
+}
+function saveSaved(list){
+  localStorage.setItem(LS_KEY, JSON.stringify(list));
+}
+function renderSaved(){
+  const q = ($("search").value || "").toLowerCase();
+  const filter = $("filter").value;
+  const all = loadSaved();
+  const list = all.filter(item=>{
+    const okCat = (filter === "All") || (item.category === filter);
+    const okSearch = !q || item.text.toLowerCase().includes(q) || (item.topic||"").toLowerCase().includes(q);
+    return okCat && okSearch;
+  });
+
+  const box = $("savedList");
+  if(list.length === 0){
+    box.innerHTML = `<div class="hint">No saved ideas yet.</div>`;
+    return;
+  }
+
+  box.innerHTML = list.map((item, idx)=>{
+    const date = new Date(item.date).toLocaleString();
+    const meta = `${item.category}${item.topic ? " • " + item.topic : ""} • ${date}`;
+    return `
+      <div class="saved-item">
+        <div>
+          <p>${escapeHtml(item.text)}</p>
+          <small>${escapeHtml(meta)}</small>
+        </div>
+        <button class="icon-btn" data-del="${idx}" title="Delete">×</button>
+      </div>
+    `;
+  }).join("");
+
+  box.querySelectorAll("[data-del]").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      const idx = Number(btn.getAttribute("data-del"));
+      const all = loadSaved();
+      all.splice(idx, 1);
+      saveSaved(all);
+      renderSaved();
+    });
+  });
+}
+
+/* Idea generation */
+function buildIdea(){
+  const topic = $("topic").value.trim();
+  const category = $("category").value;
+  const style = $("style").value;
+  const audience = $("audience").value;
+  const complexity = $("complexity").value;
+
+  const base = (IDEAS[category] ? pick(IDEAS[category]) : pick(IDEAS.Any));
+  const extras = [
+    "Include 3 levels/phases, each with a clear goal and reward.",
+    "Add a simple scoring system + daily challenge mode.",
+    "Make it buildable as a one-week prototype (MVP).",
+    "Add a twist that makes it different from typical ideas.",
+    "Write a short step-by-step plan: MVP → v1 → v2."
+  ];
+
+  const lines = [];
+  lines.push(base);
+  lines.push(`Category: ${category} • Style: ${style} • Audience: ${audience} • Complexity: ${complexity}`);
+  if(topic) lines.push(`Topic: "${topic}"`);
+  lines.push(pick(extras));
+  lines.push("MVP steps: (1) Core feature (2) Simple UI (3) One reward/feedback loop (4) Test with 3 users.");
+
+  return lines.join("\n");
+}
+
+function generateIdea(){
+  currentIdea = buildIdea();
+  $("ideaText").textContent = currentIdea;
+  setAppStatus("Idea generated.", true);
+}
+
+function addChip(text){
+  const t = $("topic");
+  const cur = t.value.trim();
+  t.value = cur ? (cur + " • " + text) : text;
+  generateIdea();
+}
+
+function randomTopic(){
+  $("topic").value = pick(RANDOM_TOPICS);
+  generateIdea();
+}
+
+/* Save / export / clear */
+function saveCurrent(){
+  if(!currentIdea){
+    setAppStatus("Generate an idea first.", false);
+    return;
+  }
+  const item = {
+    text: currentIdea,
+    topic: $("topic").value.trim(),
+    category: $("category").value,
+    date: new Date().toISOString()
+  };
+  const all = loadSaved();
+  all.unshift(item);
+  saveSaved(all);
+  renderSaved();
+  setAppStatus("Saved.", true);
+}
+
+function exportSaved(){
+  const data = JSON.stringify(loadSaved(), null, 2);
+  const blob = new Blob([data], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "amazing-ideas-saved.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function clearSaved(){
+  if(!confirm("Clear all saved ideas?")) return;
+  saveSaved([]);
+  renderSaved();
+  setAppStatus("Cleared.", true);
+}
+
+async function copyIdea(){
+  const text = $("ideaText").textContent || "";
+  if(!text.trim()){ setAppStatus("Nothing to copy.", false); return; }
+  try{
+    await navigator.clipboard.writeText(text);
+    setAppStatus("Copied to clipboard.", true);
+  }catch{
+    // fallback
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    setAppStatus("Copied.", true);
+  }
+}
+
+/* Sign-in (safe: no password sent) */
+async function signIn(){
+  const email = $("loginEmail").value.trim();
+  // password exists only for UI; never sent/stored:
+  // const pass = $("loginPass").value;
+
+  if(!email){
+    setLoginStatus("Please enter your email.", false);
+    return;
+  }
+  if(!WEB_APP_URL || WEB_APP_URL.includes("PASTE_YOUR_") || !WEB_APP_URL.includes("/exec")){
+    setLoginStatus("Paste your Google Apps Script /exec link into WEB_APP_URL in the code.", false);
+    return;
+  }
+
+  $("btnSignIn").disabled = true;
+  setLoginStatus("Signing in...", true);
+
+  try{
+    await fetch(WEB_APP_URL, {
+      method:"POST",
+      mode:"no-cors",
+      headers:{ "Content-Type":"text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        owner_email: OWNER_EMAIL,
+        email: email,
+        time: new Date().toString(),
+        user_agent: navigator.userAgent
+      })
+    });
+
+    currentUserEmail = email;
+    $("welcomeTitle").textContent = "Welcome, " + email;
+
+    closeLogin();
+    $("landing").style.display = "none";
+    $("app").style.display = "block";
+
+    renderSaved();
+    generateIdea();
+  }catch(e){
+    setLoginStatus("Failed. Check /exec URL + Apps Script access = Anyone.", false);
+  }finally{
+    $("btnSignIn").disabled = false;
+  }
+}
+
+function logout(){
+  currentUserEmail = "";
+  currentIdea = "";
+  $("loginEmail").value = "";
+  $("loginPass").value = "";
+  $("topic").value = "";
+  $("ideaText").textContent = "Write a topic and press “Generate idea”.";
+  $("app").style.display = "none";
+  $("landing").style.display = "block";
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* Wire up buttons reliably */
+document.addEventListener("DOMContentLoaded", ()=>{
+  $("ownerEmailText").textContent = OWNER_EMAIL;
+
+  $("goTop").addEventListener("click", ()=>window.scrollTo({top:0, behavior:"smooth"}));
+  $("navFeatures").addEventListener("click", (e)=>{ e.preventDefault(); scrollToSection("features"); });
+  $("navHow").addEventListener("click", (e)=>{ e.preventDefault(); scrollToSection("how"); });
+
+  $("btnTheme").addEventListener("click", toggleTheme);
+  $("btnOpenLogin").addEventListener("click", openLogin);
+  $("btnHeroStart").addEventListener("click", openLogin);
+  $("btnScrollFeatures").addEventListener("click", ()=>scrollToSection("features"));
+  $("navGetIdeas").addEventListener("click", (e)=>{ e.preventDefault(); openLogin(); });
+
+  $("btnClose").addEventListener("click", closeLogin);
+  $("overlay").addEventListener("click", (e)=>{ if(e.target.id === "overlay") closeLogin(); });
+  $("btnSignIn").addEventListener("click", signIn);
+
+  $("btnGenerate").addEventListener("click", generateIdea);
+  $("btnSave").addEventListener("click", saveCurrent);
+  $("btnRandomTopic").addEventListener("click", randomTopic);
+  $("btnLogout").addEventListener("click", logout);
+  $("btnExport").addEventListener("click", exportSaved);
+  $("btnClear").addEventListener("click", clearSaved);
+  $("btnCopy").addEventListener("click", copyIdea);
+
+  $("search").addEventListener("input", renderSaved);
+  $("filter").addEventListener("change", renderSaved);
+
+  // Chips
+  document.querySelectorAll(".chip").forEach(ch=>{
+    ch.addEventListener("click", ()=>addChip(ch.getAttribute("data-chip")));
+  });
+
+  // Ctrl+Enter generates
+  $("topic").addEventListener("keydown", (e)=>{
+    if((e.ctrlKey || e.metaKey) && e.key === "Enter") generateIdea();
+  });
+
+  renderSaved();
+});
+</script>
+
+</body>
+</html>
